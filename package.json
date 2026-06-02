@@ -2,7 +2,7 @@
   "name": "zoekt-workspace-search",
   "displayName": "Zoekt Workspace Search",
   "description": "Fast indexed code search in VS Code using Zoekt.",
-  "version": "0.4.13",
+  "version": "0.4.15",
   "publisher": "zoekt-tools",
   "license": "MIT",
   "repository": {

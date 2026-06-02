@@ -193,20 +193,21 @@ class ZoektSearchView {
     .search-glyph {
       position: relative;
       display: block;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       box-sizing: border-box;
-      border: 1.2px solid currentColor;
+      border: 1.6px solid currentColor;
       border-radius: 50%;
+      transform: translateY(-1px);
     }
 
     .search-glyph::after {
       content: "";
       position: absolute;
-      width: 4.5px;
-      height: 1.2px;
-      right: -3.2px;
-      bottom: -1px;
+      width: 5px;
+      height: 1.6px;
+      right: -3.6px;
+      bottom: -1.2px;
       border-radius: 999px;
       background: currentColor;
       transform: rotate(65deg);

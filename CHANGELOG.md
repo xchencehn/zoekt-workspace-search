@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.15
+
+- Set final search icon style to 9px, 65deg, up 1px, medium stroke.
+
+## 0.4.14
+
+- Test search icon at 9px with a 10deg handle angle.
+
 ## 0.4.13
 
 - Keep existing results visible while a new search is running.
