@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.17
+
+- Reduce the search input clear button icon to 7px.
+
 ## 0.4.16
 
 - Restyle the search input clear button as a 9px thin icon matching VS Code icon color.
