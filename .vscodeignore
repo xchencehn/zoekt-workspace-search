@@ -4,3 +4,5 @@ node_modules/**
 *.vsix
 npm-debug.log
 icon-angle-preview.html
+.gitignore
+STATUS.md

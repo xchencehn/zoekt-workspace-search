@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.13
+
+- Keep existing results visible while a new search is running.
+- Reserve vertical scrollbar space to avoid search bar width flicker.
+
 ## 0.4.12
 
 - Delay auto-index watcher registration after extension activation.

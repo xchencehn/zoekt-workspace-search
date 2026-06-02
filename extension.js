@@ -80,7 +80,6 @@ class ZoektSearchView {
 
     this.query = query;
     this.context.workspaceState.update("zoektSearch.lastQuery", this.query);
-    this.results = [];
     this.status = `Searching "${query}"...`;
     this.postState();
 
@@ -131,6 +130,8 @@ class ZoektSearchView {
       background: var(--vscode-sideBar-background);
       font-family: var(--vscode-font-family);
       font-size: var(--vscode-font-size);
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
     }
 
     .surface {
