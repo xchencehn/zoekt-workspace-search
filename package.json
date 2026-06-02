@@ -1,0 +1,125 @@
+{
+  "name": "zoekt-workspace-search",
+  "displayName": "Zoekt Workspace Search",
+  "description": "Fast indexed code search in VS Code using Zoekt.",
+  "version": "0.4.12",
+  "publisher": "zoekt-tools",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zoekt-tools/zoekt-workspace-search.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "zoekt",
+    "sourcegraph",
+    "code search",
+    "indexed search",
+    "workspace search"
+  ],
+  "activationEvents": [
+    "onView:zoektSearch.results",
+    "onCommand:zoektSearch.search",
+    "onCommand:zoektSearch.refreshIndex",
+    "onCommand:zoektSearch.openResult"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "check": "node --check extension.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "zoektSearch.search",
+        "title": "Zoekt Search: Focus Search",
+        "icon": "$(search)"
+      },
+      {
+        "command": "zoektSearch.refreshIndex",
+        "title": "Zoekt Search: Build or Refresh Index",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "zoektSearch.openResult",
+        "title": "Zoekt Search: Open Result"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zoektSearch",
+          "title": "Zoekt",
+          "icon": "resources/zoekt.svg"
+        }
+      ]
+    },
+    "views": {
+      "zoektSearch": [
+        {
+          "id": "zoektSearch.results",
+          "name": "Search",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Zoekt Search",
+      "properties": {
+        "zoektSearch.zoektBinary": {
+          "type": "string",
+          "default": "",
+          "description": "Path or command name for the zoekt CLI. Leave empty to use a bundled binary when available, then .tools/bin/zoekt in the workspace, then zoekt from PATH."
+        },
+        "zoektSearch.zoektGitIndexBinary": {
+          "type": "string",
+          "default": "",
+          "description": "Path or command name for zoekt-git-index. Leave empty to use a bundled binary when available, then .tools/bin/zoekt-git-index in the workspace, then zoekt-git-index from PATH."
+        },
+        "zoektSearch.zoektIndexBinary": {
+          "type": "string",
+          "default": "",
+          "description": "Path or command name for zoekt-index. Leave empty to use a bundled binary when available, then .tools/bin/zoekt-index in the workspace, then zoekt-index from PATH."
+        },
+        "zoektSearch.useBundledBinaries": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use Zoekt binaries bundled with this extension when they are available for the current platform."
+        },
+        "zoektSearch.indexDir": {
+          "type": "string",
+          "default": "",
+          "description": "Zoekt index directory. Leave empty to store per-workspace indexes in this extension's global storage. Relative paths resolve from the current workspace folder. Supports ${workspaceFolder}."
+        },
+        "zoektSearch.autoIndex": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh the Zoekt index after workspace file changes."
+        },
+        "zoektSearch.autoIndexDebounceMs": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 1000,
+          "maximum": 600000,
+          "description": "Delay before running automatic indexing after the latest file change."
+        },
+        "zoektSearch.maxResults": {
+          "type": "number",
+          "default": 200,
+          "minimum": 1,
+          "maximum": 2000,
+          "description": "Maximum number of line matches shown in the Zoekt result view."
+        }
+      }
+    }
+  }
+}
