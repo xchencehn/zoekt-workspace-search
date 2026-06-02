@@ -173,6 +173,18 @@ class ZoektSearchView {
       color: var(--vscode-input-placeholderForeground);
     }
 
+    #query::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      width: 9px;
+      height: 9px;
+      margin-left: 6px;
+      cursor: pointer;
+      opacity: 0.9;
+      background:
+        linear-gradient(45deg, transparent calc(50% - 0.55px), var(--vscode-icon-foreground) calc(50% - 0.55px), var(--vscode-icon-foreground) calc(50% + 0.55px), transparent calc(50% + 0.55px)),
+        linear-gradient(-45deg, transparent calc(50% - 0.55px), var(--vscode-icon-foreground) calc(50% - 0.55px), var(--vscode-icon-foreground) calc(50% + 0.55px), transparent calc(50% + 0.55px));
+    }
+
     .icon-button {
       display: flex;
       align-items: center;
